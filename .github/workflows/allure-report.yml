@@ -1,0 +1,44 @@
+name: Allure Report
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types:
+      - completed
+
+jobs:
+  generate-allure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download unit allure results
+        uses: actions/download-artifact@v4
+        with:
+          name: unit-allure-results
+          path: artifacts/unit
+
+      - name: Download integration allure results
+        uses: actions/download-artifact@v4
+        with:
+          name: integration-allure-results
+          path: artifacts/integration
+
+      - name: Install Allure commandline
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y default-jre
+          npm install -g allure-commandline --silent
+
+      - name: Generate Allure report
+        run: |
+          mkdir -p report
+          allure generate artifacts/unit -o report/unit || true
+          allure generate artifacts/integration -o report/integration || true
+
+      - name: Upload Allure HTML report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-html-report
+          path: report
