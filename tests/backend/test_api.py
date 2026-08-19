@@ -1,9 +1,9 @@
 import pytest
 from fastapi.testclient import TestClient
-from backend.app.main import app
-from backend.app import models
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from backend.app.main import app
+from backend.app import models
 from backend.app.database import SessionLocal, engine
 
 

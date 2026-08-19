@@ -11,7 +11,7 @@ JUNIT_FILE="$ROOT_DIR/junit-unit.xml"
 mkdir -p "$RESULTS_DIR"
 
 echo "Running pytest inside container..."
-python -m pytest tests/backend -q --alluredir="$RESULTS_DIR" --junitxml="$JUNIT_FILE"
+pytest tests/backend -q --alluredir="$RESULTS_DIR" --junitxml="$JUNIT_FILE"
 EXIT_CODE=$?
 if [[ $EXIT_CODE -ne 0 ]]; then
   echo "Tests failed with exit code $EXIT_CODE"
