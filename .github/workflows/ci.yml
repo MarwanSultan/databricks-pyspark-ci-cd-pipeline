@@ -23,7 +23,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('**/backend/requirements.txt') }}
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt', 'backend/requirements.txt') }}
           restore-keys: |
             ${{ runner.os }}-pip-
 
@@ -32,8 +32,7 @@ jobs:
           python -m venv .venv
           . .venv/bin/activate
           pip install --upgrade pip
-          pip install -r backend/requirements.txt
-          pip install pytest pytest-cov
+          pip install -r requirements.txt
 
       - name: Run unit tests
         run: |
@@ -83,8 +82,7 @@ jobs:
           python -m venv .venv
           . .venv/bin/activate
           pip install --upgrade pip
-          pip install -r backend/requirements.txt
-          pip install pytest
+          pip install -r requirements.txt
 
       - name: Wait for Postgres
         env:
@@ -138,7 +136,7 @@ jobs:
           python -m venv .venv
           . .venv/bin/activate
           pip install --upgrade pip
-          pip install -r backend/requirements.txt || true
+          pip install -r requirements.txt || true
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v2
