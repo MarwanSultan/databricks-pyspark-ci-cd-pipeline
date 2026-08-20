@@ -7,6 +7,7 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 .venv/
+.venv-1/
 __pycache__/
 .pytest_cache/
 .env
